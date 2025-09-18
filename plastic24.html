@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastic Surgery MCQs Exam Prep</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #4a6580;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-container {
+            margin: 20px 0;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+            min-width: 150px;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .tab:hover {
+            background-color: #d8e2e6;
+            transform: translateY(-3px);
+        }
+        
+        .tab.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            min-height: 400px;
+        }
+        
+        .specialty-content {
+            display: none;
+        }
+        
+        .specialty-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .mcq-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .options {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .answer {
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid var(--success);
+            font-weight: 500;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .show-answer {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .show-answer:hover {
+            background-color: var(--primary);
+        }
+        
+        .progress-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .progress-title {
+            font-size: 0.9rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .book-references {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .book-references h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .book-list {
+            list-style-type: none;
+        }
+        
+        .book-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .book-list li i {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .progress-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .progress-item {
+                min-width: auto;
+            }
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: var(--danger);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h1>Plastic Surgery MCQs Preparation</h1>
+                <p class="subtitle">Test your knowledge with MCQs from Essential, Grabb, and other plastic surgery references</p>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search questions...">
+                        <button id="search-button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="progress-container">
+            <div class="progress-item">
+                <span class="progress-title">Total Questions</span>
+                <span class="progress-value">24</span>
+            </div>
+            <div class="progress-item">
+                <span class="progress-title">Answered</span>
+                <span class="progress-value">0</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <span class="progress-title">Correct</span>
+                <span class="progress-value">0</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <span class="progress-title">Mastery</span>
+                <span class="progress-value">0%</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-target="hand">
+                <i class="fas fa-hand-paper"></i> Hand Surgery
+            </div>
+            <div class="tab" data-target="lower-limb">
+                <i class="fas fa-walking"></i> Lower Limb
+            </div>
+            <div class="tab" data-target="aesthetic">
+                <i class="fas fa-user-md"></i> Aesthetic Surgery
+            </div>
+            <div class="tab" data-target="breast">
+                <i class="fas fa-plus-square"></i> Breast Surgery
+            </div>
+            <div class="tab" data-target="craniofacial">
+                <i class="fas fa-brain"></i> Craniofacial
+            </div>
+            <div class="tab" data-target="trunk">
+                <i class="fas fa-user"></i> Trunk Reconstruction
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="specialty-content active" id="hand">
+                <h2><i class="fas fa-hand-paper"></i> Hand Surgery MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. Which of the following is the most common complication following carpal tunnel release?</div>
+                    <div class="options">
+                        <div class="option">A. Nerve injury</div>
+                        <div class="option">B. Infection</div>
+                        <div class="option">C. Pillar pain</div>
+                        <div class="option">D. Complex regional pain syndrome</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Pillar pain - Pillar pain is the most common complication, occurring in up to 25% of patients, though it's usually self-limiting.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. The Allen's test is used to assess:</div>
+                    <div class="options">
+                        <div class="option">A. Ulnar nerve function</div>
+                        <div class="option">B. Radial artery patency</div>
+                        <div class="option">C. Palmar arch circulation</div>
+                        <div class="option">D. Thenar muscle strength</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Palmar arch circulation - The Allen's test evaluates the adequacy of collateral circulation through the palmar arches.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">3. Which nerve provides sensation to the tip of the thumb?</div>
+                    <div class="options">
+                        <div class="option">A. Ulnar nerve</div>
+                        <div class="option">B. Median nerve</div>
+                        <div class="option">C. Radial nerve</div>
+                        <div class="option">D. Musculocutaneous nerve</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: B. Median nerve - The median nerve provides sensation to the thumb, index finger, middle finger, and half of the ring finger.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> Green's Operative Hand Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="specialty-content" id="lower-limb">
+                <h2><i class="fas fa-walking"></i> Lower Limb Reconstruction MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. Which of the following is the workhorse flap for lower third leg reconstruction?</div>
+                    <div class="options">
+                        <div class="option">A. Anterolateral thigh flap</div>
+                        <div class="option">B. Gracilis flap</div>
+                        <div class="option">C. Gastrocnemius flap</div>
+                        <div class="option">D. Soleus flap</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Gastrocnemius flap - The gastrocnemius flap is the workhorse for proximal and middle third leg defects, while the soleus is used for middle third defects.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. The most common complication of free flap reconstruction in the lower extremity is:</div>
+                    <div class="options">
+                        <div class="option">A. Infection</div>
+                        <div class="option">B. Venous thrombosis</div>
+                        <div class="option">C. Arterial thrombosis</div>
+                        <div class="option">D. Partial flap loss</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: B. Venous thrombosis - Venous thrombosis is the most common vascular complication in free flap reconstruction of the lower extremity.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> Lower Extremity Reconstruction: A Practical Guide</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="specialty-content" id="aesthetic">
+                <h2><i class="fas fa-user-md"></i> Aesthetic Surgery MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. The most common complication following rhinoplasty is:</div>
+                    <div class="options">
+                        <div class="option">A. Infection</div>
+                        <div class="option">B. Hematoma</div>
+                        <div class="option">C. Airway obstruction</div>
+                        <div class="option">D. Asymmetry</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: D. Asymmetry - Asymmetry is the most common complication, though it's often minor and may not require revision.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. Which nerve is most at risk during rhytidectomy (facelift) surgery?</div>
+                    <div class="options">
+                        <div class="option">A. Facial nerve</div>
+                        <div class="option">B. Trigeminal nerve</div>
+                        <div class="option">C. Greater auricular nerve</div>
+                        <div class="option">D. Zygomatic nerve</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Greater auricular nerve - The greater auricular nerve is the most commonly injured nerve during rhytidectomy, with an incidence of approximately 1-7%.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> Aesthetic Surgery Journal</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Aesthetic Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="specialty-content" id="breast">
+                <h2><i class="fas fa-plus-square"></i> Breast Surgery MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. Which of the following is a contraindication for nipple-sparing mastectomy?</div>
+                    <div class="options">
+                        <div class="option">A. Tumor size greater than 2 cm</div>
+                        <div class="option">B. Ptotic breasts</div>
+                        <div class="option">C. Tumor-to-nipple distance less than 2 cm</div>
+                        <div class="option">D. BRCA mutation</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Tumor-to-nipple distance less than 2 cm - This is a relative contraindication due to increased risk of nipple involvement.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. The most common complication following breast reduction surgery is:</div>
+                    <div class="options">
+                        <div class="option">A. Hematoma</div>
+                        <div class="option">B. Infection</div>
+                        <div class="option">C. Loss of nipple sensation</div>
+                        <div class="option">D. Wound healing problems</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: D. Wound healing problems - Wound healing issues, particularly at the T-junction, are the most common complications after breast reduction surgery.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> The Breast: Comprehensive Management of Benign and Malignant Diseases</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="specialty-content" id="craniofacial">
+                <h2><i class="fas fa-brain"></i> Craniofacial Surgery MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. The most common craniosynostosis is:</div>
+                    <div class="options">
+                        <div class="option">A. Metopic</div>
+                        <div class="option">B. Coronal</div>
+                        <div class="option">C. Sagittal</div>
+                        <div class="option">D. Lambdoid</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Sagittal - Sagittal craniosynostosis accounts for 40-55% of all cases, resulting in scaphocephaly.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. Which syndrome is characterized by craniosynostosis, midface hypoplasia, and syndactyly of hands and feet?</div>
+                    <div class="options">
+                        <div class="option">A. Treacher Collins syndrome</div>
+                        <div class="option">B. Apert syndrome</div>
+                        <div class="option">C. Crouzon syndrome</div>
+                        <div class="option">D. Pierre Robin sequence</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: B. Apert syndrome - Apert syndrome is characterized by craniosynostosis, midface hypoplasia, and symmetric syndactyly of hands and feet.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> Craniofacial Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="specialty-content" id="trunk">
+                <h2><i class="fas fa-user"></i> Trunk Reconstruction MCQs</h2>
+                <div class="mcq-item">
+                    <div class="question">1. Which of the following is the first choice for reconstructing a large midline abdominal wall defect?</div>
+                    <div class="options">
+                        <div class="option">A. Tensor fascia lata flap</div>
+                        <div class="option">B. Component separation technique</div>
+                        <div class="option">C. Rectus abdominis flap</div>
+                        <div class="option">D. Free flap with mesh</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: B. Component separation technique - This local tissue transfer technique provides vascularized tissue with minimal morbidity.</div>
+                </div>
+                
+                <div class="mcq-item">
+                    <div class="question">2. The most common cause of acquired abdominal wall defects is:</div>
+                    <div class="options">
+                        <div class="option">A. Trauma</div>
+                        <div class="option">B. Infection</div>
+                        <div class="option">C. Surgical resection</div>
+                        <div class="option">D. Congenital defects</div>
+                    </div>
+                    <button class="show-answer"><i class="fas fa-eye"></i> Show Answer</button>
+                    <div class="answer">Answer: C. Surgical resection - The most common cause of acquired abdominal wall defects is surgical resection, particularly for tumor ablation or debridement of necrotizing infections.</div>
+                </div>
+                
+                <div class="book-references">
+                    <h3><i class="fas fa-book"></i> Recommended References</h3>
+                    <ul class="book-list">
+                        <li><i class="fas fa-bookmark"></i> Plastic Surgery: Volume 4: Trunk and Lower Extremity</li>
+                        <li><i class="fas fa-bookmark"></i> Grabb and Smith's Plastic Surgery</li>
+                        <li><i class="fas fa-bookmark"></i> Essentials of Plastic Surgery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="no-results" id="no-results">
+                <i class="fas fa-search fa-3x"></i>
+                <h3>No matching questions found</h3>
+                <p>Try different search terms or browse by category</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>Plastic Surgery MCQs Preparation Resource | Based on Essential, Grabb, and other standard references</p>
+            <p>For educational purposes only | Always consult current literature and guidelines</p>
+            <p>© 2023 Plastic Surgery MCQs Prep</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('.tab');
+            const specialtyContents = document.querySelectorAll('.specialty-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-target');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show corresponding content
+                    specialtyContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Show answer functionality
+            const showAnswerButtons = document.querySelectorAll('.show-answer');
+            
+            showAnswerButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const answer = button.nextElementSibling;
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        button.innerHTML = '<i class="fas fa-eye"></i> Show Answer';
+                    } else {
+                        answer.style.display = 'block';
+                        button.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Answer';
+                        
+                        // Update progress
+                        updateProgress();
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const noResults = document.getElementById('no-results');
+            const mcqItems = document.querySelectorAll('.mcq-item');
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let resultsFound = false;
+                
+                if (searchTerm === '') {
+                    // If search is empty, show all questions
+                    mcqItems.forEach(item => {
+                        item.style.display = 'block';
+                    });
+                    noResults.style.display = 'none';
+                    return;
+                }
+                
+                // Search through questions
+                mcqItems.forEach(item => {
+                    const questionText = item.querySelector('.question').textContent.toLowerCase();
+                    
+                    if (questionText.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        resultsFound = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Show no results message if needed
+                noResults.style.display = resultsFound ? 'none' : 'block';
+            }
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Progress tracking
+            function updateProgress() {
+                const totalQuestions = document.querySelectorAll('.mcq-item').length;
+                const answeredQuestions = document.querySelectorAll('.answer[style="display: block"]').length;
+                
+                document.querySelectorAll('.progress-value')[1].textContent = answeredQuestions;
+                document.querySelectorAll('.progress-value')[2].textContent = answeredQuestions; // Assuming all are correct for demo
+                
+                const progressPercentage = Math.round((answeredQuestions / totalQuestions) * 100);
+                document.querySelectorAll('.progress-value')[3].textContent = `${progressPercentage}%`;
+                
+                // Update progress bars
+                document.querySelectorAll('.progress-fill')[1].style.width = `${(answeredQuestions / totalQuestions) * 100}%`;
+                document.querySelectorAll('.progress-fill')[2].style.width = `${(answeredQuestions / totalQuestions) * 100}%`;
+                document.querySelectorAll('.progress-fill')[3].style.width = `${progressPercentage}%`;
+            }
+        });
+    </script>
+</body>
+</html>
